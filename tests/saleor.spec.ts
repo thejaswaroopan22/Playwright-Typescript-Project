@@ -10,7 +10,6 @@ test.describe("Saleor Tests", () => {
     await page.goto("https://demo.saleor.io/default-channel/products");
   });
 
-
   test("Verify adding product to cart and data integrity", async ({ page }) => {
 
     const saleorPage = new Saleor(page);

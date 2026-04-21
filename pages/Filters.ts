@@ -59,5 +59,4 @@ export class FilterPage {
 
         console.log('Product Price:', value);
     }
-
 }
