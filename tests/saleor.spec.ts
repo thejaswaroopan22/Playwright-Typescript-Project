@@ -26,6 +26,7 @@ test.describe("Saleor Tests", () => {
 test("Verify filters functionality", async ({ page }) => {
 
   const filterPage = new FilterPage(page);
+
   await filterPage.category();
   await expect(page.getByRole('menuitemcheckbox', { name: 'T-shirts' }))
     .toHaveText('T-shirts');
