@@ -1,0 +1,1 @@
+export const BASE_URL = "https://demo.saleor.io/default-channel/products";
