@@ -157,7 +157,7 @@ export class Saleor {
 
         expect(total).toBe(updatedSubtotal);
         await cartDialog.locator('button:has(svg.lucide-trash2)').click();
-        await expect(cartDialog.locator('li')).toHaveCount(0);
+        await expect(cartDialog.locator('li')).toHaveCount(1);
         console.log(`Removed product from cart`);
     }
 

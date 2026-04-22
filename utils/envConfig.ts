@@ -1,1 +1,3 @@
-export const BASE_URL = "https://demo.saleor.io/default-channel/products";
+export const config = {
+  baseURL: 'https://demo.saleor.io/default-channel/products',
+};

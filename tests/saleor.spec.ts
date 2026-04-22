@@ -3,16 +3,16 @@ import { Saleor } from "../pages/product";
 import { FilterPage } from "../pages/Filters";
 import { ProductListPage } from '../pages/ProductListPage';
 import { ProductDetailPage } from '../pages/ProductDetailsPage';
+import { config } from '../utils/envConfig';
 
 test.describe("Saleor Tests", () => {
 
-  test.beforeEach(async ({ page }) => {
-    await page.goto("https://demo.saleor.io/default-channel/products");
-  });
+
 
   test("Verify adding product to cart and data integrity", async ({ page }) => {
 
     const saleorPage = new Saleor(page);
+    await page.goto(config.baseURL);
     const product = await saleorPage.selectRandomProduct();
     const finalPrice = await saleorPage.verifyProductDetails(product.name);
     await saleorPage.verifyAddToBag(product.name, finalPrice);
@@ -21,11 +21,10 @@ test.describe("Saleor Tests", () => {
 });
 
 
-
 test("Verify filters functionality", async ({ page }) => {
 
   const filterPage = new FilterPage(page);
-
+  await page.goto(config.baseURL);
   await filterPage.category();
   await expect(page.getByRole('menuitemcheckbox', { name: 'T-shirts' }))
     .toHaveText('T-shirts');
@@ -40,7 +39,8 @@ test("Verify filters functionality", async ({ page }) => {
 
 test('Products listing page loads successfully', async ({ page }) => {
   const listPage = new ProductListPage(page);
-  await expect(page).toHaveTitle(/Products/);
+  await page.goto(config.baseURL);
+  await expect(page).toHaveTitle("Products · Saleor Storefront example");
   expect(page.url()).toContain('/products');
 
   const count = await listPage.getProductCount();
@@ -67,7 +67,8 @@ test('Product detail page shows valid price', async ({ page }) => {
   const listPage = new ProductListPage(page);
   const detailPage = new ProductDetailPage(page);
 
-  await listPage.clickProductAt(0);
+  await page.goto(config.baseURL);
+  await listPage.clickProductAt(1);
 
   const price = await detailPage.getPrice();
   console.log(`Detail page price: "${price}"`);
@@ -87,7 +88,7 @@ test('Product detail page shows valid price', async ({ page }) => {
 test('Product detail page shows variant options', async ({ page }) => {
   const listPage = new ProductListPage(page);
   const detailPage = new ProductDetailPage(page);
-
+  await page.goto(config.baseURL);
   await listPage.clickProductAt(1);
   const variantCount = await detailPage.getVariantCount();
   console.log(`Variants found: ${variantCount}`);

@@ -5,6 +5,10 @@ export class FilterPage {
 
     }
 
+    async gourl(){
+        await this.page.goto("https://demo.saleor.io/default-channel/products");
+    }
+
     async category() {
         await this.page.getByRole('button', { name: 'Category' }).click();
         await this.page.getByRole('menuitemcheckbox', { name: 'T-shirts' }).click(); //select t-shirt filter option
